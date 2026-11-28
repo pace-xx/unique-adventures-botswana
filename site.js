@@ -3,6 +3,8 @@ const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+/* Web3Forms access key: paste it between the quotes. Leave empty to fall back to opening the visitor's email app. */
+const FORM_KEY='09eb2b0b-ab3e-4038-9db3-0e914d421e62';
 const CFG=window.UA||{};const B=CFG.base||'';
 
 /* conversion events for Google Tag Manager / gtag */
@@ -212,9 +214,23 @@ if(CFG.trip){const t=$('#f-trip');[...t.options].forEach(o=>{if(o.text===CFG.tri
 const val=id=>$('#'+id).value.trim();
 const body=()=>`Name: ${val('f-name')}\nEmail: ${val('f-email')}\nTrip: ${val('f-trip')}\nGuests: ${val('f-guests')}\nNights: ${val('f-nights')}\nDates: ${val('f-dates')}\n\n${val('f-msg')}`;
 const ok=()=>{if(!val('f-name')||!/^\S+@\S+\.\S+$/.test(val('f-email'))){$('#sent').textContent='Please add your name and a valid email so John can reply.';return false}return true};
-$('#qform').addEventListener('submit',e=>{e.preventDefault();if(!ok())return;
-  fire('lead_form_email');location.href=`mailto:info@uniqueadventuresbotswana.com?subject=${encodeURIComponent('Quote request: '+val('f-trip'))}&body=${encodeURIComponent(body())}`;
-  $('#sent').textContent='Your email app should open with the details filled in. If it doesn\'t, email info@uniqueadventuresbotswana.com.'});
+$('#qform').addEventListener('submit',async e=>{e.preventDefault();if(!ok())return;
+  const form=$('#qform'),btn=form.querySelector('button[type=submit]');
+  if(form.querySelector('[name=botcheck]')?.checked)return;
+  if(!FORM_KEY){fire('lead_form_email');location.href=`mailto:info@uniqueadventuresbotswana.com?subject=${encodeURIComponent('Quote request: '+val('f-trip'))}&body=${encodeURIComponent(body())}`;
+    $('#sent').textContent='Your email app should open with the details filled in. If it doesn\'t, email info@uniqueadventuresbotswana.com.';return}
+  btn.disabled=true;const label=btn.textContent;btn.textContent='Sending…';$('#sent').textContent='';
+  const data={access_key:FORM_KEY,subject:`Website enquiry: ${val('f-trip')} (${val('f-name')})`,from_name:'Unique Adventures website',replyto:val('f-email'),
+    name:val('f-name'),email:val('f-email'),trip:val('f-trip'),guests:val('f-guests'),nights:val('f-nights'),dates:val('f-dates')||'(not given)',message:val('f-msg')||'(no message)',page:location.href.split('#')[0]};
+  try{const r=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(data)});
+    const j=await r.json().catch(()=>({}));
+    if(!r.ok||j.success===false)throw new Error(j.message||('HTTP '+r.status));
+    fire('lead_form_submit',{trip:val('f-trip')});
+    const name=val('f-name').split(' ')[0];
+    form.innerHTML=`<div class="full thanks" role="status"><div class="lab">Message sent</div><h3 style="font-size:32px;margin:10px 0 12px">Thank you, ${esc(name)}.</h3><p style="color:#cfc7b8">John has your enquiry and will reply to ${esc(data.email)}. If you'd like a quicker chat, message him on <a href="https://wa.me/26772544173" style="color:var(--gold)">WhatsApp</a>.</p></div>`;
+  }catch(err){btn.disabled=false;btn.textContent=label;
+    $('#sent').innerHTML='Sorry, that didn\'t send. Please try again, or email <a href="mailto:info@uniqueadventuresbotswana.com" style="color:var(--gold)">info@uniqueadventuresbotswana.com</a> or use WhatsApp.'}
+});
 $('#waSend').addEventListener('click',()=>{if(!ok())return;const u=`https://wa.me/26772544173?text=${encodeURIComponent('Hi John, quote request for Miss Elly:\n'+body())}`;fire('lead_form_whatsapp');const a=document.createElement('a');a.href=u;a.target='_blank';a.rel='noopener';document.body.appendChild(a);a.click();a.remove();
   $('#sent').textContent='WhatsApp should open with your message ready to send.'});
 }

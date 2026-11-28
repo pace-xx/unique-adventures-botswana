@@ -318,7 +318,8 @@
       <label>Preferred dates<input id="f-dates" name="dates" placeholder="e.g. mid-September, 4 nights"></label>
       <label>Nights<select id="f-nights" name="nights"><option>3</option><option>4</option><option>5</option><option>6</option><option>7+</option></select></label>
       <label class="full">Tell us more<textarea id="f-msg" name="message" placeholder="Fishing, birding, photography, special occasions…"></textarea></label>
-      <div class="full" style="display:flex;gap:12px;flex-wrap:wrap"><button class="btn solid" type="submit">Send by email</button><button class="btn" type="button" id="waSend">Send on WhatsApp</button></div>
+      <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;opacity:0">
+      <div class="full" style="display:flex;gap:12px;flex-wrap:wrap"><button class="btn solid" type="submit">Send enquiry</button><button class="btn" type="button" id="waSend">Send on WhatsApp</button></div>
       <p class="sent" id="sent" aria-live="polite"></p>
     </form>
   </div>
