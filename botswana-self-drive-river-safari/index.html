@@ -14,6 +14,9 @@
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400;1,6..72,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../site.css">
 <style>
+:root{--bg:#232219;--panel:#2b2a1e;--line:#403e2d}
+.band.kh{background:#2d2c1f}
+.band.kh .proof,.band.kh .steps>div{border-color:#4a4733}
 .proof{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 .proof div{padding:18px 16px 18px 0;font-size:14px;color:#cfc7b8}
 .proof b{display:block;font:italic 22px/1.2 Newsreader,serif;font-weight:400;color:var(--cream);margin-bottom:2px}
@@ -87,7 +90,7 @@
   <div class="dots" id="dots" aria-label="Choose photo"></div>
 </section>
 
-<section class="band" style="padding-block:28px 0">
+<section class="band kh" style="padding-block:28px 0">
   <div class="wrap proof">
     <div><b>No 4×4 needed</b>to drive to Shakawe</div>
     <div><b>On your route</b>Between Maun &amp; Namibia</div>
@@ -96,12 +99,12 @@
     <div><b>SADC rates</b>★ 5.0 on Google</div>
   </div>
 </section>
-<section class="band" id="how">
+<section class="band kh" id="how">
   <div class="wrap">
     <div class="lab">How it fits your road trip</div>
     <h2 style="margin-top:12px">Three easy steps off the road</h2>
     <div class="steps">
-      <div><div class="num">1</div><h3>Drive to Shakawe</h3><p>Miss Elly is based about 10 km downriver from Shakawe in Botswana's north-west. Self-drive is easy and no 4×4 is required. Prefer to fly? Land at Shakawe airstrip and we'll transfer you in about 20 minutes.</p></div>
+      <div><div class="num">1</div><h3>Drive to Shakawe</h3><p>Miss Elly is based about 10 km downriver from Shakawe in Botswana's north-west. Self-drive is easy and no 4×4 is required: about 5 hours from Maun, or roughly half an hour from the Mohembo border post. Prefer to fly? Land at Shakawe airstrip and we'll transfer you in about 20 minutes.</p></div>
       <div><div class="num">2</div><h3>Step aboard Miss Elly</h3><p>Swap tents, dust and corrugations for rooftop beds with cotton linen, a hot shower and three cooked meals a day. Cruise, fish, birdwatch and moor somewhere new each night.</p></div>
       <div><div class="num">3</div><h3>Back on the road</h3><p>Carry on north across the Mohembo border into Namibia's Caprivi Strip, or head back towards Maun and the Delta. Minimum 3 nights, available all year.</p></div>
     </div>
@@ -120,7 +123,7 @@
   <p>Tell us where your road trip starts and ends and we'll fit the river around it: more fishing, more birding, more nights.</p>
   <div class="price">Tailor-made <small>John will quote around your plans</small></div>
   <a class="btn solid" href="#enquire" data-trip="Design my own journey">Plan my journey</a></div></div><div class="tcard"><img src="../img/g/boat-cruising.jpg" alt="Miss Elly cruising the Okavango Panhandle" loading="lazy"><div class="in">
-  <div class="lab">3+ nights · Shakawe or Seronga</div><h3>The Pan Handle Meander</h3>
+  <div class="lab">3+ nights · from Shakawe</div><h3>The Pan Handle Meander</h3>
   <p>Cruise the Upper Okavango at an easy pace: birding, fishing, island walks and elephants from the deck. Available all year.</p>
   <div class="price">BWP 24,840 <small>3 nights for the whole boat (up to 4) · meals, fuel &amp; skipper included · SADC rates available</small></div>
   <a class="btn solid" href="#enquire" data-trip="The Pan Handle Meander">Enquire about this trip</a></div></div><div class="tcard"><img src="../img/g/tiger-fish.jpg" alt="Tiger fish landed in the net" loading="lazy" style="object-position:50% 40%"><div class="in">
@@ -139,7 +142,7 @@
   <div class="wrap">
     <div class="ellyhead">
       <div><div class="lab">The boat</div><h2 style="margin-top:12px">Meet Miss Elly</h2></div>
-      <p>Part houseboat, part campsite. Miss Elly was designed by John and Erica and built in Maun by Aliboats from 2018: an aluminium river cruiser that's entirely self-sufficient, with a roof you sleep on and a deck that sits above the reeds.</p>
+      <p>Part river cruiser, part campsite. Miss Elly was designed by John and Erica and built in Maun by Aliboats from 2018: an aluminium river cruiser that's entirely self-sufficient, with a roof you sleep on and a deck that sits above the reeds.</p>
     </div>
     <div class="specs">
       <div><b>8.5 m</b><span>aluminium hull</span></div>
@@ -262,7 +265,7 @@
     </div>
     <div class="real"><span class="lab">The real Miss Elly</span><img src="../img/g/boat-side.jpg" alt="Miss Elly side view on the river" loading="lazy"><img src="../img/g/boat-top.jpg" alt="Miss Elly from above" loading="lazy"><img src="../img/g/tent.jpg" alt="One of the clam-shell rooftop tents open" loading="lazy"><img src="../img/g/boat-moored.jpg" alt="Miss Elly moored on the floodplain at sunset" loading="lazy"></div>
   </div>
-</section><section class="band area" id="the-area">
+</section><section class="band area kh" id="the-area">
   <div class="wrap">
     <div class="head">
       <div><div class="lab">The area</div><h2 style="margin-top:12px">Right on your self-drive route</h2></div>
@@ -275,11 +278,10 @@
         <ul class="dest" id="dest"></ul>
       </div>
     </div>
-    <p class="mapnote">Distances are straight-line (as the crow flies) from Miss Elly's base near Shakawe. The copper stretch of river is the Pan Handle Meander, Shakawe to Seronga; the dotted channel is the Boro, used for Maun departures. Map simplified, not for navigation.</p>
+    <p class="mapnote">Distances are straight-line (as the crow flies) from Miss Elly's base near Shakawe. The copper stretch of river marks Miss Elly's home waters below Shakawe. Map simplified, not for navigation.</p>
     <div class="facts">
       <div><div class="lab">The river</div><h3>1,300 km from Angola</h3><p>The Okavango rises in the Angolan highlands, crosses Namibia and enters Botswana at Mohembo, with the flood arriving around February. Levels drop from August, but the river never dries up and is always boatable.</p></div>
       <div><div class="lab">The Panhandle</div><h3>Palm islands &amp; red cliffs</h3><p>Downriver from Shakawe the river meanders past palm islands and papyrus banks, and steep banks like Red Cliffs where bee-eaters nest. Sandbanks host basking crocodiles and nesting African skimmers.</p></div>
-      <div><div class="lab">July to September</div><h3>The lower Delta from Maun</h3><p>When the Angolan floodwaters reach the Boro and Thamalakane, we can occasionally depart from Maun into true wilderness: elephant, hippo, red lechwe, zebra, buffalo and, if you're lucky, lion.</p></div>
     </div>
   </div>
 </section><section class="band" id="faqs" style="padding-top:0">
@@ -304,7 +306,7 @@
     <form id="qform" novalidate>
       <label>Name<input id="f-name" name="name" autocomplete="name" required></label>
       <label>Email<input id="f-email" name="email" type="email" autocomplete="email" required></label>
-      <label>Trip<select id="f-trip" name="trip"><option>The Pan Handle Meander</option><option>Dedicated Fishing Safari</option><option>Design my own journey</option><option>Maun / lower Delta (Jul–Sep)</option></select></label>
+      <label>Trip<select id="f-trip" name="trip"><option>The Pan Handle Meander</option><option>Dedicated Fishing Safari</option><option>Design my own journey</option></select></label>
       <label>Guests<select id="f-guests" name="guests"><option>2</option><option>1</option><option>3</option><option>4</option><option>5–6 (on request)</option></select></label>
       <label>Preferred dates<input id="f-dates" name="dates" placeholder="e.g. mid-September, 4 nights"></label>
       <label>Nights<select id="f-nights" name="nights"><option>3</option><option>4</option><option>5</option><option>6</option><option>7+</option></select></label>
@@ -319,7 +321,7 @@
   <span>© Unique Adventures (Pty) Ltd · Est. 1995 · Shakawe, Botswana</span>
   <nav><a href="../">Home</a><a href="#miss-elly">The boat</a><a href="#itineraries">Itineraries</a><a href="#the-area">The area</a><a href="#faqs">FAQs</a><a href="#enquire">Contact</a><a href="https://web.facebook.com/uniqueadventuresafaris/">Facebook</a></nav>
 </footer>
-<script>window.UA={"base": "../", "pageType": "lp_self_drive", "dest": "maun", "trip": "Design my own journey", "hero": [["camper-boat-6", "Cruising the Panhandle"], ["elephant-drinking", "Elephant on the floodplain"], ["camper-boat-2", "Miss Elly at first light"], ["dji_0021", "Miss Elly from above"], ["dsc6117", "Hippo, up close"]], "places": [{"id": "maun", "n": "Maun", "ll": [23.42, -19.98], "note": "Botswana's self-drive hub and gateway to the Okavango Delta, south-east of Shakawe."}, {"id": "cap", "n": "Caprivi Strip", "pos": "tl", "ll": [21.55, -18.1], "note": "Namibia's Zambezi Region and Bwabwata National Park, just across the Mohembo border from Shakawe."}, {"id": "rundu", "n": "Rundu", "ll": [19.77, -17.92], "note": "On the Namibian bank of the Okavango, on the Trans-Caprivi route west."}, {"id": "kas", "n": "Kasane", "pos": "t", "ll": [25.15, -17.8], "note": "Chobe National Park, at the eastern end of the Caprivi route."}, {"id": "vf", "n": "Victoria Falls", "pos": "r", "ll": [25.84, -17.93], "note": "The Smoke that Thunders, a classic end point for a Botswana self-drive."}, {"id": "eto", "n": "Etosha", "ll": [16.3, -18.85], "note": "Namibia's great salt-pan national park."}, {"id": "whk", "n": "Windhoek", "ll": [17.08, -22.56], "note": "Namibia's capital and a common start for Namibia–Botswana road trips."}, {"id": "jhb", "n": "Johannesburg", "ll": [28.05, -26.2], "note": "A classic starting point for a Botswana self-drive from South Africa."}], "minor": [["Seronga", [22.42, -18.82], "r"], ["Shakawe", [21.84, -18.36], "t"]], "faqExtra": [["Do I need a 4x4 to reach Miss Elly?", "No. The boat is based 10 kilometres downriver from Shakawe. Self-drive to Shakawe is possible and no 4×4 is required. Driving time is approx. 5 hours. Guests may also fly to Shakawe airstrip and we'll arrange a road transfer to Miss Elly (approx. 20 mins)."], ["Can Miss Elly fit into a Botswana and Namibia self-drive?", "Yes. Shakawe sits on the road between Maun and the Mohembo border post into Namibia's Caprivi Strip, so a few nights on the river slot neatly between the two. Tell us your route and dates and John will suggest the best plan."]], "faqPick": [1, 3, 9, 7, 4, 2, 8, 11, 13]};</script>
+<script>window.UA={"base": "../", "pageType": "lp_self_drive", "dest": "maun", "trip": "Design my own journey", "hero": [["palm-island-flipped", "Secret, can't tell you where this is..."], ["boat-side-flipped", "Cruising the Panhandle."], ["floodplain-sunset", "Only a local will know..."], ["dji_0021", "Miss Elly from above."], ["channels", "So many channels to explore..."]], "places": [{"id": "maun", "n": "Maun", "ll": [23.42, -19.98], "note": "Botswana's self-drive hub and gateway to the Okavango Delta, south-east of Shakawe."}, {"id": "cap", "n": "Caprivi Strip", "pos": "tl", "ll": [21.55, -18.1], "note": "Namibia's Zambezi Region and Bwabwata National Park, just across the Mohembo border from Shakawe."}, {"id": "rundu", "n": "Rundu", "ll": [19.77, -17.92], "note": "On the Namibian bank of the Okavango, on the Trans-Caprivi route west."}, {"id": "kas", "n": "Kasane", "pos": "t", "ll": [25.15, -17.8], "note": "Chobe National Park, at the eastern end of the Caprivi route."}, {"id": "vf", "n": "Victoria Falls", "pos": "r", "ll": [25.84, -17.93], "note": "The Smoke that Thunders, a classic end point for a Botswana self-drive."}, {"id": "eto", "n": "Etosha", "ll": [16.3, -18.85], "note": "Namibia's great salt-pan national park."}, {"id": "whk", "n": "Windhoek", "ll": [17.08, -22.56], "note": "Namibia's capital and a common start for Namibia–Botswana road trips."}, {"id": "jhb", "n": "Johannesburg", "ll": [28.05, -26.2], "note": "A classic starting point for a Botswana self-drive from South Africa."}], "minor": [["Shakawe", [21.84, -18.36], "t"]], "faqExtra": [["Do I need a 4x4 to reach Miss Elly?", "No. The boat is based 10 kilometres downriver from Shakawe. Self-drive to Shakawe is possible and no 4×4 is required. Driving time is approx. 5 hours from Maun or roughly half an hour from Mohembo border post. Guests may also fly to Shakawe airstrip and we'll arrange a road transfer to Miss Elly (approx. 20 mins)."], ["Can Miss Elly fit into a Botswana and Namibia self-drive?", "Yes. Shakawe sits on the road between Maun and the Mohembo border post into Namibia's Caprivi Strip, so a few nights on the river slot neatly between the two. Tell us your route and dates and John will suggest the best plan."]], "faqPick": [1, 3, 9, 7, 4, 2, 8, 11, 13]};</script>
 <script src="../site.js"></script>
 </body>
 </html>

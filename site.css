@@ -159,7 +159,7 @@ p{margin:0 0 1em;max-width:64ch}
 .dest button.on span:first-child{color:var(--copper)}
 .dest button:focus-visible{outline:2px solid var(--copper);outline-offset:-2px}
 .mapnote{font-size:13px;color:var(--muted);margin-top:12px}
-.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,44px);margin-top:40px}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,3vw,44px);margin-top:40px}
 .facts p{color:#cfc7b8;font-size:15px}
 .facts h3{font-size:22px;margin:8px 0 10px}
 @media(max-width:860px){.area .head,.facts{grid-template-columns:minmax(0,1fr)}.mapgrid{grid-template-columns:minmax(0,1fr)}.mapside{border-left:0;border-top:1px solid var(--line)}.mapbox{height:440px}.dest{display:flex;flex-wrap:wrap;gap:8px;padding:14px}.dest li{flex:0 0 auto}.dest button{border:1px solid var(--line);padding:8px 14px;min-height:44px;width:auto}}

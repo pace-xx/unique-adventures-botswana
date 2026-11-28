@@ -21,7 +21,7 @@ menu.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>setMenu(fal
 }
 if($('#slides')){
 /* hero */
-const HERO=CFG.hero||[["camper-boat-2","Miss Elly at first light"],["elephant-drinking","Elephant on the floodplain"],["camper-boat-6","Cruising the Panhandle"],["dsc6117","Hippo, up close"],["dji_0021","Miss Elly from above"],["dscn2528","Grey-headed kingfisher"],["igp1924","Little bee-eater"],["20200126_220716","Verreaux's eagle-owl"],["img_0189","Okavango water lily"]];
+const HERO=CFG.hero||[["palm-island-flipped","Secret, can't tell you where this is..."],["boat-side-flipped","Cruising the Panhandle."],["elephant-drinking","Elephant on the floodplain"],["camper-boat-6","Miss Elly at first light"],["dsc6117","Hippo, up close"],["dji_0021","Miss Elly from above."],["dscn2528","Grey-headed kingfisher"],["igp1924","Little bee-eater"],["20200126_220716","Verreaux's eagle-owl"],["img_0189","Okavango water lily"]];
 const slides=$('#slides'),dots=$('#dots'),cap=$('#cap');
 slides.innerHTML=HERO.map(([f,c],i)=>`<img src="${B}img/hero/${f}.jpg" alt="${esc(c)}" ${i?'loading="lazy"':''}>`).join('');
 dots.innerHTML=HERO.map((h,i)=>`<button type="button" aria-label="Show photo ${i+1}"><span></span></button>`).join('');
@@ -97,9 +97,8 @@ const OKAVANGO=[[16.9,-14.3],[17.3,-15.3],[17.8,-16.4],[18.45,-17.39],[19.1,-17.
 const ZAMBEZI=[[23.0,-14.3],[23.2,-15.6],[23.5,-16.6],[24.0,-17.3],[24.27,-17.48],[25.26,-17.78],[25.85,-17.92],[26.6,-17.3],[27.8,-16.4]];
 const CHOBE=[[22.6,-16.4],[23.45,-17.62],[23.35,-18.25],[24.0,-18.05],[24.7,-17.92],[25.26,-17.78]];
 const DELTA=[[22.45,-18.86],[22.75,-18.95],[23.25,-19.15],[23.65,-19.5],[23.6,-19.95],[23.15,-20.1],[22.75,-19.85],[22.45,-19.45],[22.3,-19.1]];
-const BORO=[[22.9,-19.3],[23.1,-19.6],[23.3,-19.85],[23.42,-19.98]];
-const MEANDER=[[21.84,-18.36],[21.92,-18.45],[22.1,-18.6],[22.3,-18.75],[22.42,-18.82]];
-const MINOR=CFG.minor||[["Seronga",[22.42,-18.82],"r"],["Rundu",[19.77,-17.92],"b"],["Windhoek",[17.08,-22.56],"r"]];
+const MEANDER=[[21.84,-18.36],[21.92,-18.45],[22.1,-18.6]];
+const MINOR=CFG.minor||[["Shakawe",[21.84,-18.36],"t"],["Rundu",[19.77,-17.92],"b"],["Windhoek",[17.08,-22.56],"r"]];
 const hav=(a,b)=>{const R=6371,t=Math.PI/180,dLa=(b[1]-a[1])*t,dLo=(b[0]-a[0])*t;const h=Math.sin(dLa/2)**2+Math.cos(a[1]*t)*Math.cos(b[1]*t)*Math.sin(dLo/2)**2;return 2*R*Math.asin(Math.sqrt(h))};
 PLACES.forEach(p=>p.km=Math.round(hav(P.base,p.ll)/5)*5||Math.round(hav(P.base,p.ll)));
 let sel=(CFG.dest||"vf");
@@ -123,7 +122,7 @@ const drawMap=()=>{const W=box.clientWidth,H=box.clientHeight;if(!W)return;
   svg+=COUNTRIES.map(c=>`<path d="${path(c.p,true)}" fill="${c.n==='BOTSWANA'?'#33321f':'#2a291c'}" stroke="#555039" stroke-width="1"/>`).join('');
   svg+=`<path d="${path(DELTA,true)}" fill="#33452f" stroke="#4e6845" stroke-width="1"/>`;
   svg+=`<path d="${smooth(ZAMBEZI)}" fill="none" stroke="#5f8e9c" stroke-width="2"/><path d="${smooth(CHOBE)}" fill="none" stroke="#5f8e9c" stroke-width="1.5"/>`;
-  svg+=`<path d="${smooth(OKAVANGO)}" fill="none" stroke="#7fb2c2" stroke-width="3" stroke-linecap="round"/><path d="${smooth(BORO)}" fill="none" stroke="#7fb2c2" stroke-width="1.5" stroke-dasharray="4 4"/>`;
+  svg+=`<path d="${smooth(OKAVANGO)}" fill="none" stroke="#7fb2c2" stroke-width="3" stroke-linecap="round"/>`;
   svg+=`<path d="${smooth(MEANDER)}" fill="none" stroke="#c38c5c" stroke-width="6" stroke-linecap="round" opacity=".55"/>`;
   svg+=COUNTRIES.filter(c=>!(narrow&&c.n==='SOUTH AFRICA')).map(c=>{const q=pr(c.c);return `<text x="${q[0]}" y="${q[1]}" fill="#6b665a" font-family="Inter" font-size="${narrow?11:13}" letter-spacing="3" text-anchor="middle">${c.n}</text>`}).join('');
   const sea=pr([12.4,-21.8]);svg+=`<text x="${sea[0]}" y="${sea[1]}" fill="#4f7480" font-family="Newsreader" font-style="italic" font-size="15" text-anchor="middle" transform="rotate(-62 ${sea[0]} ${sea[1]})">Atlantic Ocean</text>`;
@@ -164,8 +163,7 @@ const SEAS=[
  ["Fishing season",[3,4,5,6,7,8,9,10,11,12],"#7f9a6a"],
  ["Best tiger & bream",[9,10],"#c38c5c"],
  ["Barbel run (usually)",[10,11,12],"#b8a06a"],
- ["Migrant birds",[10,11,12,1,2,3,4],"#d9b77a"],
- ["Maun / lower Delta trips",[7,8,9],"#a8956a"]
+ ["Migrant birds",[10,11,12,1,2,3,4],"#d9b77a"]
 ];
 const nowM=new Date().getMonth()+1;
 $('#season').innerHTML=`<thead><tr><th scope="col"></th>${M.map((m,i)=>`<th scope="col" class="${i+1===nowM?'now':''}">${m}</th>`).join('')}</tr></thead><tbody>${SEAS.map(([n,ms,c])=>`<tr><td>${esc(n)}</td>${M.map((m,i)=>`<td class="c ${i+1===nowM?'now':''}">${ms.includes(i+1)?`<i style="--c:${c}" title="${esc(n)}: ${m}"></i>`:''}</td>`).join('')}</tr>`).join('')}</tbody>`;
@@ -187,7 +185,7 @@ lb.addEventListener('click',e=>{if(e.target===lb)lb.classList.remove('open')});
 if($('#faqlist')){
 /* FAQs (from the current site) */
 const FAQ_ALL=[
- ["How to get to Miss Elly?","The boat is based 10 kilometres downriver from Shakawe. Self-drive to Shakawe is possible and no 4×4 required. Driving time is approx. 5 hours. Guests may fly to Shakawe airstrip and we'll arrange a road transfer to Miss Elly (approx. 20 mins)."],
+ ["How to get to Miss Elly?","The boat is based 10 kilometres downriver from Shakawe. Self-drive to Shakawe is possible and no 4×4 required. Driving time is approx. 5 hours from Maun or roughly half an hour from Mohembo border post. Guests may fly to Shakawe airstrip and we'll arrange a road transfer to Miss Elly (approx. 20 mins)."],
  ["What are the sleeping arrangements?","The clam shell tents are fitted with Queen Size mattresses with a white cotton sheet, pillows and blankets. Two bunk beds in the hull of the boat sleep the skipper and assistant."],
  ["Can we bring our children?","The boat is hired as a unit and children over the age of twelve are welcome provided they are happy to share a tent."],
  ["What is the maximum number of guests to sleep on the boat?","The boat sleeps 4 people sharing the 2 roof top tents with the skipper and assistant sleeping on the lower deck bunks. On request, we can accommodate a maximum of six guests, where the skipper and assistant will occupy a tent on land."],
