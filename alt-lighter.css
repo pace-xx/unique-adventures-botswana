@@ -1,0 +1,24 @@
+/* MOCKUP: lighter khaki + bolder section labels. Loaded after site.css. */
+:root{--bg:#3a3827;--panel:#44412e;--line:#57533d;--muted:#d2cab6}
+.top.solid{background:rgba(58,56,39,.95)}
+@media(max-width:900px){.top{background:rgba(58,56,39,.97)}.bottombar{background:#2f2d20}}
+.hero{background:#2f2d20}
+.band.kh{background:#44412e}
+.card .ph,.gal .ph{background:#4a4733}
+.lb{background:rgba(40,38,26,.96)}
+input,select,textarea{background:#2f2d20;border-color:#6a654b}
+.dest button:hover,.dest button.on{background:#4a4733}
+.season td{border-bottom-color:#4a4733}
+.vs>div+div{background:#44412e}
+/* section labels: bolder and brighter, bigger on phones */
+.lab{font-weight:600;color:#ddd5c2;letter-spacing:.16em}
+.elly .lab{color:#5a5246}
+.hero .lab{color:#f1ead9!important}
+@media(max-width:700px){.lab{font-size:13px;font-weight:700;letter-spacing:.14em}}
+/* body copy a touch brighter on the lighter ground */
+.usp p,.intro p,.card p,.area .head p,.facts p,.about p,.faq .ans,.split p,.steps p,.tcard p,.vs ul,.proof div{color:#ddd5c5}
+.review .who{color:#d2cab6}
+.card .price small,.tcard .price small,.gal small{color:#cfc7b3}
+/* gold text links brighter for contrast */
+a[style*="var(--gold)"],.qa a{color:#e2c995!important}
+.wa svg{color:#e2c995}
