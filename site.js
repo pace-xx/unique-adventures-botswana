@@ -226,8 +226,8 @@ $('#qform').addEventListener('submit',async e=>{e.preventDefault();if(!ok())retu
     const j=await r.json().catch(()=>({}));
     if(!r.ok||j.success===false)throw new Error(j.message||('HTTP '+r.status));
     fire('lead_form_submit',{trip:val('f-trip')});
-    const name=val('f-name').split(' ')[0];
-    form.innerHTML=`<div class="full thanks" role="status"><div class="lab">Message sent</div><h3 style="font-size:32px;margin:10px 0 12px">Thank you, ${esc(name)}.</h3><p style="color:#cfc7b8">John has your enquiry and will reply to ${esc(data.email)}. If you'd like a quicker chat, message him on <a href="https://wa.me/26772544173" style="color:var(--gold)">WhatsApp</a>.</p></div>`;
+    /* success: go to the shared thank-you page. A page can override the address with window.UA={thanks:'/thank-you/'} */
+    location.href=CFG.thanks||(B+'thank-you/');
   }catch(err){btn.disabled=false;btn.textContent=label;
     $('#sent').innerHTML='Sorry, that didn\'t send. Please try again, or email <a href="mailto:info@uniqueadventuresbotswana.com" style="color:var(--gold)">info@uniqueadventuresbotswana.com</a> or use WhatsApp.'}
 });
